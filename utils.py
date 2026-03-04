@@ -33,7 +33,10 @@ class Sigmoid(Activation):
 
 	@staticmethod
 	def straight(x: float) -> float:
-		return 1 / (1 + math.exp(-x))
+		if x < 0:
+			return 1 - 1/(1 + math.exp(x))
+		else:
+			return 1/(1 + math.exp(-x))
 
 	@staticmethod
 	def derivative(x: float) -> float:
